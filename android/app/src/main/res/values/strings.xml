@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">zipai</string>
+    <string name="title_activity_main">zipai</string>
+    <string name="package_name">com.long.arcade</string>
+    <string name="custom_url_scheme">com.long.arcade</string>
+</resources>

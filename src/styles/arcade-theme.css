@@ -1,0 +1,335 @@
+/* ===== Arcade Lobby ===== */
+
+.lobby {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #08080d;
+  background-image:
+    /* Subtle noise texture via tiny dots */
+    radial-gradient(circle at 20% 30%, rgba(100, 100, 120, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 60% 70%, rgba(100, 100, 120, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(100, 100, 120, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px, 100px 100px, 60px 60px;
+  font-family: 'Courier New', 'SimHei', monospace;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== Arcade Cabinet Frame ===== */
+.arcade-cabinet {
+  width: 90vw;
+  max-width: 960px;
+  height: 80vh;
+  max-height: 640px;
+  background: #1a1a1e;
+  border: 8px solid #2a2a2e;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 4px #111,
+    0 0 0 12px #1a1a1e,
+    0 0 0 16px #111,
+    0 0 60px rgba(0, 0, 0, 0.8),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Rivets in corners */
+.arcade-cabinet::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 30px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 6px, #3a3a40 30%, transparent 35%) 14px 14px,
+    radial-gradient(circle 6px, #3a3a40 30%, transparent 35%) calc(100% - 14px) 14px,
+    radial-gradient(circle 6px, #3a3a40 30%, transparent 35%) 14px calc(100% - 14px),
+    radial-gradient(circle 6px, #3a3a40 30%, transparent 35%) calc(100% - 14px) calc(100% - 14px);
+  background-repeat: no-repeat;
+  z-index: 10;
+}
+
+/* ===== CRT Screen Area ===== */
+.crt-screen {
+  flex: 1;
+  margin: 16px;
+  background: #0a0c10;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.6),
+    0 0 2px rgba(15, 240, 252, 0.15);
+}
+
+/* CRT vignette */
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Scanlines */
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ===== Screen Flicker (subtle, occasional) ===== */
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.94; }
+  94% { opacity: 1; }
+  96% { opacity: 0.97; }
+  97% { opacity: 1; }
+}
+
+.crt-screen .screen-content {
+  animation: crtFlicker 4s infinite;
+}
+
+/* ===== Neon Title ===== */
+.neon-title {
+  text-align: center;
+  padding: 40px 0 24px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: clamp(18px, 3vw, 26px);
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px #ff2d95,
+    0 0 82px #ff2d95,
+    0 0 92px #ff2d95,
+    0 0 102px #ff2d95,
+    0 0 151px #ff2d95;
+  animation: neonFlicker 3s infinite alternate;
+}
+
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 7px #fff,
+      0 0 10px #fff,
+      0 0 21px #fff,
+      0 0 42px #ff2d95,
+      0 0 82px #ff2d95,
+      0 0 92px #ff2d95,
+      0 0 102px #ff2d95,
+      0 0 151px #ff2d95;
+  }
+  20%, 24%, 55% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 7px #fff,
+      0 0 13px #ff2d95,
+      0 0 20px #ff2d95;
+  }
+}
+
+/* Line under title like a neon tube */
+.neon-line {
+  width: 70%;
+  max-width: 500px;
+  height: 2px;
+  margin: 0 auto 24px;
+  background: #ff2d95;
+  box-shadow:
+    0 0 6px #ff2d95,
+    0 0 12px #ff2d95,
+    0 0 24px #ff2d95;
+  border-radius: 1px;
+}
+
+/* ===== Game Grid ===== */
+.game-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 40px 32px;
+}
+
+/* ===== Game Card ===== */
+.game-card {
+  width: 260px;
+  padding: 20px;
+  border: 2px solid #0ff0fc;
+  border-radius: 0;
+  background: rgba(10, 12, 20, 0.9);
+  box-shadow:
+    0 0 8px rgba(15, 240, 252, 0.3),
+    inset 0 0 30px rgba(15, 240, 252, 0.05);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+
+.game-card:hover {
+  border-color: #ffd700;
+  box-shadow:
+    0 0 16px rgba(255, 215, 0, 0.5),
+    0 0 32px rgba(255, 215, 0, 0.2),
+    inset 0 0 40px rgba(255, 215, 0, 0.08);
+  transform: scale(1.03);
+}
+
+.game-card:active {
+  transform: scale(0.97);
+}
+
+/* Suit icons in card corners */
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 2px;
+}
+
+/* Card title */
+.game-card-title {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.game-card-suits {
+  font-size: 18px;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+  color: #0ff0fc;
+  text-shadow: 0 0 6px rgba(15, 240, 252, 0.5);
+}
+
+.game-card-suits .red { color: #ff2d95; text-shadow: 0 0 6px #ff2d95; }
+.game-card-suits .black { color: #fff; text-shadow: 0 0 6px #fff; }
+
+/* Enter button */
+.game-card-btn {
+  display: inline-block;
+  padding: 8px 28px;
+  margin-top: 8px;
+  border: 2px solid #ffd700;
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffd700;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
+  transition: all 0.15s;
+}
+
+.game-card:hover .game-card-btn {
+  background: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+}
+
+/* ===== Locked Card ===== */
+.game-card.locked {
+  border-color: #333;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+  cursor: default;
+}
+
+.game-card.locked:hover {
+  border-color: #333;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+  transform: none;
+}
+
+.game-card.locked .game-card-title,
+.game-card.locked .game-card-suits {
+  color: #444;
+  text-shadow: none;
+}
+
+.game-card.locked .game-card-btn {
+  border-color: #333;
+  color: #444;
+  background: transparent;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* ===== Bottom Bar ===== */
+.lobby-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #111;
+  border-top: 1px solid #222;
+}
+
+.insert-coin {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 11px;
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  letter-spacing: 3px;
+}
+
+@keyframes blinkCoin {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.insert-coin .blink {
+  animation: blinkCoin 1.2s ease-in-out infinite;
+}
+
+.version-text {
+  font-size: 11px;
+  color: #444;
+  letter-spacing: 2px;
+}
+
+/* ===== Screen Glitch Effect (rare) ===== */
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  91% { transform: translate(-3px, 1px); }
+  92% { transform: translate(3px, -1px); }
+  93% { transform: translate(-1px, 2px); }
+  94% { transform: translate(0); }
+}
+
+.crt-screen.glitch {
+  animation: glitch 6s infinite;
+}
+
+/* ===== CRT Power-on effect for navigating to game ===== */
+@keyframes crtPowerOn {
+  0% { transform: scaleY(0.01) scaleX(0.5); filter: brightness(10); }
+  20% { transform: scaleY(0.5) scaleX(0.95); filter: brightness(3); }
+  40% { transform: scaleY(0.01) scaleX(0.5); filter: brightness(8); }
+  60% { transform: scaleY(1.02) scaleX(1); filter: brightness(1.5); }
+  100% { transform: scaleY(1) scaleX(1); filter: brightness(1); }
+}
